@@ -16,7 +16,11 @@
 # 3. Install for all detected local agents (skips uninstalled agents safely)
 ./scripts/install.sh
 
-# 4. Install for a specific agent only
+# 4. Install or sync a specific agent target (positional alias or --agent)
+./scripts/sync.sh agy             # alias for antigravity
+./scripts/sync.sh claude          # alias for claude-code
+./scripts/sync.sh codex           # OpenAI Codex (add --allow-uninstalled if staging early)
+./scripts/sync.sh all             # all detected agents
 ./scripts/install.sh --agent antigravity
 ./scripts/install.sh --agent claude-code
 

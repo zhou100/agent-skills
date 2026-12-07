@@ -23,7 +23,15 @@ This repository grows deliberately over time. Do **not** convert every article o
    python3 -m unittest discover -s tests -v
    ```
    Review changes against `evals/rubrics/skill-quality-rubric.md`.
-10. **Synchronize approved changes**: After merge to `main`, run `./scripts/sync.sh --dry-run` followed by `./scripts/sync.sh`, then reload or restart your agent sessions.
+10. **Tag-based release & rollback (for `agent_ops` / downstream consumers)**:
+    - Downstream orchestration systems (`agent_ops`) pin to immutable release tags (e.g., `v0.1.0`), never floating directly on `main`.
+    - After a PR passes `./scripts/validate.sh`, `evals/`, and `python3 -m unittest discover -s tests -v` and merges to `main`, create and push a new annotated tag:
+      ```bash
+      git tag -a v0.1.0 -m "Release v0.1.0"
+      git push origin v0.1.0
+      ```
+    - **Rollback** at the release layer is switching the pinned tag back to the previous known-good version (e.g., `git checkout v0.1.0 && ./scripts/sync.sh`), complemented by `./scripts/rollback.sh` for local dotfile restoration.
+11. **Synchronize approved changes**: After checking out the target release tag (or approved commit), run `./scripts/sync.sh --dry-run` followed by `./scripts/sync.sh <target>` (e.g., `agy`, `claude`, `codex`, or `all`), then reload or restart your agent sessions.
 
 ## Secret & Privacy Policy
 Never commit API keys, OAuth tokens, authentication files, private session logs, or sensitive personal data. `./scripts/validate.sh` runs an automated secret scan that blocks accidental leaks.

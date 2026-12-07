@@ -23,6 +23,11 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 BEGIN_MARKER = "<!-- BEGIN agent-skills:managed -->"
 END_MARKER = "<!-- END agent-skills:managed -->"
 
+AGENT_ALIASES: Dict[str, str] = {
+    "agy": "antigravity",
+    "claude": "claude-code",
+}
+
 SKILL_NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 
@@ -331,15 +336,18 @@ def parse_agent_selection(
         requested: List[str] = []
         for item in raw_agents:
             for part in item.split(","):
-                name = part.strip()
+                name = part.strip().lower()
                 if not name:
                     continue
+                name = AGENT_ALIASES.get(name, name)
                 if name == "all":
                     requested.extend(sorted(adapters.keys()))
                 else:
                     if name not in adapters:
+                        alias_hint = ", ".join(f"{k}->{v}" for k, v in sorted(AGENT_ALIASES.items()))
                         raise ManagerError(
-                            f"Unknown agent '{name}'. Available: {', '.join(sorted(adapters.keys()))}"
+                            f"Unknown agent '{name}'. Available: {', '.join(sorted(adapters.keys()))}, all "
+                            f"(aliases: {alias_hint})"
                         )
                     requested.append(name)
         # Deduplicate preserving order
@@ -709,8 +717,9 @@ def cmd_install_or_sync(args: argparse.Namespace, command: str) -> int:
         raise ManagerError(f"No adapters found under {repo / 'adapters'}")
 
     state = load_state(home)
+    raw_targets = list(getattr(args, "targets", None) or []) + list(args.agent or [])
     selected, skipped = parse_agent_selection(
-        args.agent, adapters, home, state, command, args.allow_uninstalled
+        raw_targets or None, adapters, home, state, command, args.allow_uninstalled
     )
     for msg in skipped:
         print(f"[INFO] {msg}")
@@ -1151,7 +1160,16 @@ def build_parser() -> argparse.ArgumentParser:
 
     for cmd_name in ("install", "sync"):
         p = sub.add_parser(cmd_name, parents=[common])
-        p.add_argument("--agent", action="append", help="Target agent(s): antigravity, claude-code, codex, all")
+        p.add_argument(
+            "targets",
+            nargs="*",
+            help="Optional target agent(s): agy|antigravity, claude|claude-code, codex, all",
+        )
+        p.add_argument(
+            "--agent",
+            action="append",
+            help="Target agent(s): agy|antigravity, claude|claude-code, codex, all",
+        )
         p.add_argument("--dry-run", action="store_true", help="Preview planned actions without writing files")
         p.add_argument("--mode", choices=("symlink", "copy"), default="symlink", help="Skill sync strategy")
         p.add_argument("--allow-dirty", action="store_true", help="Allow deploying from a dirty Git working tree")

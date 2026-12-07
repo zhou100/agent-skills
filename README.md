@@ -52,9 +52,13 @@ python3 -m unittest discover -s tests -v
 ./scripts/install.sh
 ./scripts/install.sh --agent antigravity
 
-# Synchronize approved Git commits to managed agents
+# Synchronize approved Git commits / tags to managed agents
 ./scripts/sync.sh --dry-run
-./scripts/sync.sh
+./scripts/sync.sh                 # All detected / previously synced agents
+./scripts/sync.sh agy             # Antigravity (~/.gemini/GEMINI.md + ~/.gemini/config/skills/)
+./scripts/sync.sh claude          # Claude Code (~/.claude/CLAUDE.md + ~/.claude/skills/)
+./scripts/sync.sh codex           # Codex (~/.codex/AGENTS.md + ~/.agents/skills/)
+./scripts/sync.sh all             # All detected agents
 
 # Check deployment status, revision pins, and symlink health
 ./scripts/status.sh

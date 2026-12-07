@@ -234,6 +234,27 @@ class TestInstallSyncRollback(unittest.TestCase):
         state = json.loads((self.home / ".agent-skills" / "state.json").read_text(encoding="utf-8"))
         self.assertEqual(state["agents"]["antigravity"]["pinned_revision"], new_rev)
 
+    def test_positional_targets_and_aliases(self) -> None:
+        # 'agy' -> antigravity, 'claude' -> claude-code
+        res_agy = run_manager("sync", "agy", repo=self.repo, home=self.home)
+        self.assertEqual(res_agy.returncode, 0, res_agy.stdout + res_agy.stderr)
+        self.assertTrue((self.home / ".gemini" / "GEMINI.md").is_file())
+        self.assertTrue((self.home / ".gemini" / "config" / "skills" / "tool-engineering").is_symlink())
+
+        res_claude = run_manager("sync", "claude", repo=self.repo, home=self.home)
+        self.assertEqual(res_claude.returncode, 0, res_claude.stdout + res_claude.stderr)
+        self.assertTrue((self.home / ".claude" / "CLAUDE.md").is_file())
+        self.assertTrue((self.home / ".claude" / "skills" / "tool-engineering").is_symlink())
+
+        res_codex = run_manager("sync", "codex", "--allow-uninstalled", repo=self.repo, home=self.home)
+        self.assertEqual(res_codex.returncode, 0, res_codex.stdout + res_codex.stderr)
+        self.assertTrue((self.home / ".codex" / "AGENTS.md").is_file())
+        self.assertTrue((self.home / ".agents" / "skills" / "tool-engineering").is_symlink())
+
+        bad = run_manager("sync", "unknown-tool", repo=self.repo, home=self.home)
+        self.assertNotEqual(bad.returncode, 0)
+        self.assertIn("Unknown agent 'unknown-tool'", bad.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
