@@ -1,0 +1,13 @@
+{
+  "name": "antigravity",
+  "display_name": "Google Antigravity (CLI / App / IDE)",
+  "binary_candidates": ["agy", "~/.local/bin/agy"],
+  "config_dir": "~/.gemini",
+  "global_instruction_path": "~/.gemini/GEMINI.md",
+  "global_skills_dir": "~/.gemini/config/skills",
+  "template": "templates/GEMINI.md.tmpl",
+  "max_instruction_bytes": 24000,
+  "max_instruction_lines": 400,
+  "symlink_supported": true,
+  "reload_behavior": "Rules reread before each turn; in CLI run `/skills reload` or start a new session to refresh slash commands."
+}

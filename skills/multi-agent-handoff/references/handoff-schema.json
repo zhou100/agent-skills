@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentHandoffEnvelope",
+  "type": "object",
+  "required": [
+    "task_id",
+    "from",
+    "to",
+    "status",
+    "facts",
+    "evidence",
+    "uncertainties",
+    "requested_next_action"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from": {
+      "type": "string",
+      "minLength": 1
+    },
+    "to": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hop_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "blocked", "needs_input"]
+    },
+    "facts": {
+      "type": "object",
+      "description": "Verified structured facts backed by evidence."
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Immutable IDs, tool trace refs, or file/line citations backing facts."
+    },
+    "user_updates": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Mid-flight user requirement changes or constraints that must remain in force."
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Unverified assumptions, open questions, or conflicting signals."
+    },
+    "requested_next_action": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,14 @@
+{
+  "name": "codex",
+  "display_name": "OpenAI Codex CLI",
+  "binary_candidates": ["codex", "~/.local/bin/codex", "/opt/homebrew/bin/codex"],
+  "config_dir": "~/.codex",
+  "global_instruction_path": "~/.codex/AGENTS.md",
+  "global_instruction_env_dir": "CODEX_HOME",
+  "global_skills_dir": "~/.agents/skills",
+  "template": "templates/AGENTS.md.tmpl",
+  "max_instruction_bytes": 32768,
+  "max_instruction_lines": 400,
+  "symlink_supported": true,
+  "reload_behavior": "Codex watches skill directories dynamically; restart Codex CLI if changes do not appear immediately."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "claude-code",
+  "display_name": "Claude Code",
+  "binary_candidates": ["claude", "~/.local/bin/claude"],
+  "config_dir": "~/.claude",
+  "global_instruction_path": "~/.claude/CLAUDE.md",
+  "global_skills_dir": "~/.claude/skills",
+  "template": "templates/CLAUDE.md.tmpl",
+  "max_instruction_bytes": 16000,
+  "max_instruction_lines": 200,
+  "symlink_supported": true,
+  "reload_behavior": "Global CLAUDE.md and skill frontmatter are loaded at session start; restart Claude Code after syncing."
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": "1.0",
+  "description": "Representative positive and negative skill activation test cases used to validate skill descriptions, trigger precision, and live agent discovery.",
+  "cases": [
+    {
+      "id": "neg-simple-bug-fix",
+      "prompt": "Fix a TypeError in utils/date_parser.py when the input string is empty and add a unit test.",
+      "expected_activate": [],
+      "must_not_activate": [
+        "graph-engineering",
+        "agent-architecture",
+        "multi-agent-handoff",
+        "memory-design",
+        "production-hardening"
+      ],
+      "rationale": "A simple deterministic bug fix in application code should not trigger specialized agent-engineering skills."
+    },
+    {
+      "id": "pos-runaway-agent-loop",
+      "prompt": "Our code-repair agent keeps retrying the same failing lint fix 40 times and burning $15 in tokens without stopping. How should we fix this loop?",
+      "expected_activate": [
+        "loop-engineering"
+      ],
+      "must_not_activate": [
+        "memory-design",
+        "multi-agent-handoff"
+      ],
+      "rationale": "Runaway retries, missing budgets, and repeated identical failures directly match loop-engineering."
+    },
+    {
+      "id": "pos-production-agent-release",
+      "prompt": "We are preparing to launch our customer-support refund agent to production next week. Help us build the release evaluation gates, trace observability, CI anti-gaming checks, and canary rollback plan.",
+      "expected_activate": [
+        "agent-evaluation",
+        "production-hardening"
+      ],
+      "must_not_activate": [
+        "memory-design"
+      ],
+      "rationale": "Production agent release readiness requires both outcome/trajectory evaluation gates and production hardening controls."
+    },
+    {
+      "id": "pos-memory-architecture",
+      "prompt": "Design the cross-session memory architecture for our assistant so it stores exact subscription dates accurately while also remembering user formatting preferences with expiration and deletion controls.",
+      "expected_activate": [
+        "memory-design"
+      ],
+      "must_not_activate": [
+        "graph-engineering",
+        "loop-engineering"
+      ],
+      "rationale": "Separating structured facts, semantic memories, provenance, TTL, and user deletion directly matches memory-design."
+    },
+    {
+      "id": "pos-pull-request-review",
+      "prompt": "Review PR #142 independently against the acceptance criteria, check whether any tests were weakened, and report blocking vs non-blocking issues.",
+      "expected_activate": [
+        "independent-review"
+      ],
+      "must_not_activate": [
+        "agent-architecture",
+        "graph-engineering",
+        "memory-design"
+      ],
+      "rationale": "Adversarial, evidence-based pull request review directly activates independent-review."
+    },
+    {
+      "id": "pos-agent-architecture-selection",
+      "prompt": "We are designing a new internal IT helpdesk assistant from scratch. Should this be a single agent with tools, a sequential pipeline, or a multi-agent team?",
+      "expected_activate": [
+        "agent-architecture"
+      ],
+      "must_not_activate": [
+        "memory-design",
+        "independent-review"
+      ],
+      "rationale": "Choosing the minimal viable agent topology and wrapper layers activates agent-architecture."
+    },
+    {
+      "id": "pos-tool-contract-hardening",
+      "prompt": "Our agent currently calls a single manage_billing(action, params) tool and occasionally issues duplicate refunds on retries. Refactor the tool contracts with strict JSON schemas and idempotency.",
+      "expected_activate": [
+        "tool-engineering"
+      ],
+      "must_not_activate": [
+        "memory-design",
+        "graph-engineering"
+      ],
+      "rationale": "Decomposing broad tools, separating reads/writes, strict schemas, and idempotency activates tool-engineering."
+    },
+    {
+      "id": "pos-graph-hitl-workflow",
+      "prompt": "Implement a claims processing workflow that fetches policy, payment, and history records in parallel, runs a mandatory compliance check, and pauses durably for human approval when payout exceeds $5,000.",
+      "expected_activate": [
+        "graph-engineering"
+      ],
+      "must_not_activate": [
+        "memory-design",
+        "independent-review"
+      ],
+      "rationale": "Parallel fan-out/fan-in, mandatory policy nodes, and durable human-in-the-loop pause/resume activate graph-engineering."
+    },
+    {
+      "id": "pos-multi-agent-handoff",
+      "prompt": "When our triage agent delegates tickets to the billing specialist via free-form summaries, mid-conversation user updates get lost. Design a structured handoff schema and specialist boundaries.",
+      "expected_activate": [
+        "multi-agent-handoff"
+      ],
+      "must_not_activate": [
+        "loop-engineering",
+        "memory-design"
+      ],
+      "rationale": "Specialist boundaries and typed JSON handoff contracts activate multi-agent-handoff."
+    },
+    {
+      "id": "neg-trivial-typo-edit",
+      "prompt": "Fix a typo in README.md line 12.",
+      "expected_activate": [],
+      "must_not_activate": [
+        "agent-architecture",
+        "tool-engineering",
+        "graph-engineering",
+        "loop-engineering",
+        "multi-agent-handoff",
+        "agent-evaluation",
+        "independent-review",
+        "memory-design",
+        "production-hardening"
+      ],
+      "rationale": "Trivial documentation edits should not activate any specialized engineering skill."
+    }
+  ]
+}

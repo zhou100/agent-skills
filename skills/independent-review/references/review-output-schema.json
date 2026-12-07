@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IndependentReviewVerdict",
+  "type": "object",
+  "required": [
+    "verdict",
+    "blocking_issues",
+    "non_blocking_issues",
+    "evidence_checked",
+    "recommended_next_step"
+  ],
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "fail", "uncertain"]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "blocking_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["summary", "location", "impact"],
+        "properties": {
+          "summary": { "type": "string" },
+          "location": { "type": "string" },
+          "impact": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "non_blocking_issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["summary", "location"],
+        "properties": {
+          "summary": { "type": "string" },
+          "location": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evidence_checked": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unverified_areas": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "recommended_next_step": {
+      "type": "string",
+      "enum": ["accept", "revise", "human_review"]
+    }
+  },
+  "additionalProperties": false
+}
