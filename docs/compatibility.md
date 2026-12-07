@@ -6,7 +6,7 @@ Verified against current official documentation and local machine inspection (`2
 
 | Capability | Google Antigravity (`agy`) | Claude Code (`claude`) | OpenAI Codex (`codex`) |
 | --- | --- | --- | --- |
-| **Local status (this host)** | Installed (`1.5.25`) — adapter installed & verified | Installed (`2.1.337`) — adapter installed & verified | Not installed — adapter prepared, untested live |
+| **Local status (this host)** | Installed (`1.5.25`) — adapter installed & live-verified (`agy -p`) | Installed (`2.1.337`) — adapter installed & structurally validated (CLI not logged in; live session test pending user `/login`) | Not installed — adapter prepared & temp-home tested, untested live |
 | **Global instruction path** | `~/.gemini/GEMINI.md` (shared across CLI, App, IDE; also supports `AGENTS.md` & `~/.gemini/config/rules/*.md`) | `~/.claude/CLAUDE.md` | `~/.codex/AGENTS.md` (or `$CODEX_HOME/AGENTS.md`; `AGENTS.override.md` overrides in same dir) |
 | **Project instruction path** | `<repo>/AGENTS.md`, `<repo>/GEMINI.md`, `<repo>/.agents/rules/*.md` (walks CWD -> git root) | `<repo>/CLAUDE.md`, `<repo>/CLAUDE.local.md` | `<repo>/AGENTS.override.md`, `<repo>/AGENTS.md` (walks git root -> CWD) |
 | **Global skill path** | `~/.gemini/config/skills/<name>/SKILL.md` (shared across CLI, App, IDE) | `~/.claude/skills/<name>/SKILL.md` | `~/.agents/skills/<name>/SKILL.md` |
@@ -20,5 +20,5 @@ Verified against current official documentation and local machine inspection (`2
 
 ## Platform-Specific Notes & Restrictions
 - **Antigravity**: Modular rules in `rules/*.md` require YAML frontmatter with a valid `trigger` (`always_on`, `model_decision`, `glob`, `manual`), whereas standalone `GEMINI.md` / `AGENTS.md` must NOT use trigger frontmatter. We intentionally target `~/.gemini/GEMINI.md` and `~/.gemini/config/skills/` so Antigravity CLI, App, and IDE share one consistent global layer while still allowing workspace `.agents/skills/` to override global skills.
-- **Claude Code**: Personal skills (`~/.claude/skills/`) override project skills (`.claude/skills/`) on exact name collisions—keep personal skill names distinct from project-local skills unless an override is intended.
+- **Claude Code**: Personal skills (`~/.claude/skills/`) override project skills (`.claude/skills/`) on exact name collisions—keep personal skill names distinct from project-local skills unless an override is intended. On this workstation, `claude 2.1.337` is installed at `~/.local/bin/claude` and all managed files/symlinks pass `./scripts/validate.sh --check-installed`, but live `claude -p` execution returned `Not logged in · Please run /login` (authentication was intentionally left untouched).
 - **OpenAI Codex**: Because Codex is not installed on this workstation, its adapter (`adapters/codex/`) is validated statically (manifest schema, template rendering, 32 KiB cap, temp-home install/sync/rollback tests) but has not been live-tested against a running `codex` binary.
